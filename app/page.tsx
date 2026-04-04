@@ -1,4 +1,5 @@
 import WaitlistForm from "@/components/WaitlistForm";
+import WaitlistCount from "@/components/WaitlistCount";
 
 const curriculum = [
   {
@@ -128,11 +129,78 @@ export default function Home() {
             </a>
           </div>
 
-          <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-500">
+          <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-500 mb-8">
             <span>✓ 5 大模組 · 25+ 節課</span>
             <span>✓ 終身存取</span>
             <span>✓ 專屬社群</span>
             <span>✓ 定期更新</span>
+          </div>
+
+          <WaitlistCount />
+        </div>
+      </section>
+
+      {/* Demo Preview */}
+      <section className="py-20 px-6">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold text-center mb-4">
+            學完長這樣
+          </h2>
+          <p className="text-center text-gray-500 mb-12">真實跑起來的作品，不是 demo</p>
+          <div className="grid md:grid-cols-3 gap-6">
+            <div className="rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03]">
+              <div className="h-48 bg-gradient-to-br from-violet-900/40 to-blue-900/40 flex items-center justify-center">
+                <div className="text-center p-6">
+                  <div className="text-4xl mb-3">🤖</div>
+                  <div className="text-sm text-violet-300 font-mono bg-black/40 rounded-lg p-3 text-left">
+                    <div className="text-gray-500 mb-1"># Telegram Bot</div>
+                    <div>每天 7:00 自動</div>
+                    <div>發送市場報告</div>
+                    <div className="text-green-400 mt-1">✓ 已運行 30 天</div>
+                  </div>
+                </div>
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold mb-1">Telegram AI 助理</h3>
+                <p className="text-gray-500 text-sm">每天自動發市場報告、回答問題，完全無人值守</p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03]">
+              <div className="h-48 bg-gradient-to-br from-pink-900/40 to-violet-900/40 flex items-center justify-center">
+                <div className="text-center p-6">
+                  <div className="text-4xl mb-3">📱</div>
+                  <div className="text-sm text-pink-300 font-mono bg-black/40 rounded-lg p-3 text-left">
+                    <div className="text-gray-500 mb-1"># IG 自動發文</div>
+                    <div>選題 → 寫文</div>
+                    <div>→ 排程 → 發布</div>
+                    <div className="text-green-400 mt-1">✓ 全程自動</div>
+                  </div>
+                </div>
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold mb-1">社群自動發文系統</h3>
+                <p className="text-gray-500 text-sm">IG / Threads 選題、生成文案、排程發布，一條龍自動化</p>
+              </div>
+            </div>
+
+            <div className="rounded-2xl overflow-hidden border border-white/10 bg-white/[0.03]">
+              <div className="h-48 bg-gradient-to-br from-blue-900/40 to-cyan-900/40 flex items-center justify-center">
+                <div className="text-center p-6">
+                  <div className="text-4xl mb-3">📊</div>
+                  <div className="text-sm text-blue-300 font-mono bg-black/40 rounded-lg p-3 text-left">
+                    <div className="text-gray-500 mb-1"># 資料蒐集 Agent</div>
+                    <div>抓取 → 分析</div>
+                    <div>→ 整理報告</div>
+                    <div className="text-green-400 mt-1">✓ 省 3hr/天</div>
+                  </div>
+                </div>
+              </div>
+              <div className="p-4">
+                <h3 className="font-bold mb-1">自動化資料工具</h3>
+                <p className="text-gray-500 text-sm">自動抓取競品資訊、整理成報告，每天省下 3 小時重複工作</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
