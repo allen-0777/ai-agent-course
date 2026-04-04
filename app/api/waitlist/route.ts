@@ -1,12 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
-
-// Create an audience in Resend dashboard and paste the ID here
-const AUDIENCE_ID = process.env.RESEND_AUDIENCE_ID ?? "";
-const OWNER_EMAIL = process.env.OWNER_EMAIL ?? "";
-
 export async function POST(req: NextRequest) {
   try {
     const { email } = await req.json();
@@ -20,23 +14,31 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Email 格式不正確" }, { status: 400 });
     }
 
-    // Add to Resend audience
-    if (AUDIENCE_ID) {
-      await resend.contacts.create({
-        email: email.toLowerCase(),
-        audienceId: AUDIENCE_ID,
-        unsubscribed: false,
-      });
-    }
+    const apiKey = process.env.RESEND_API_KEY;
+    const audienceId = process.env.RESEND_AUDIENCE_ID ?? "";
+    const ownerEmail = process.env.OWNER_EMAIL ?? "";
 
-    // Notify owner
-    if (OWNER_EMAIL) {
-      await resend.emails.send({
-        from: "wowscly Course <noreply@wowscly.com>",
-        to: OWNER_EMAIL,
-        subject: `新等待名單：${email}`,
-        text: `有人加入了 AI Agent 課程等待名單：${email}`,
-      });
+    if (apiKey) {
+      const resend = new Resend(apiKey);
+
+      // Add to Resend audience
+      if (audienceId) {
+        await resend.contacts.create({
+          email: email.toLowerCase(),
+          audienceId,
+          unsubscribed: false,
+        });
+      }
+
+      // Notify owner
+      if (ownerEmail) {
+        await resend.emails.send({
+          from: "wowscly Course <noreply@wowscly.com>",
+          to: ownerEmail,
+          subject: `新等待名單：${email}`,
+          text: `有人加入了 AI Agent 課程等待名單：${email}`,
+        });
+      }
     }
 
     console.log(`[waitlist] New signup: ${email}`);
