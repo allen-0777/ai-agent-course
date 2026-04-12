@@ -1,4 +1,3 @@
-import WaitlistForm from "@/components/WaitlistForm";
 import WaitlistCount from "@/components/WaitlistCount";
 
 const curriculum = [
@@ -13,11 +12,11 @@ const curriculum = [
   },
   {
     module: "模組 2",
-    title: "核心工具實戰：n8n + Claude + 外部 API",
+    title: "核心工具實戰：Cursor + Claude API + GitHub Actions",
     lessons: [
-      "n8n 完整教學：從安裝到第一條工作流",
+      "Cursor 完整教學：用 AI 幫你寫程式，你只需要說清楚要做什麼",
       "串接 Claude API：讓 AI 真正動起來",
-      "Webhook、Cron、Trigger 實戰演練",
+      "GitHub Actions：讓你的工具自動定時執行，完全免費",
     ],
   },
   {
@@ -52,7 +51,7 @@ const curriculum = [
 const faqs = [
   {
     q: "我需要有程式基礎嗎？",
-    a: "不需要。這門課的設計從零開始，重點在工具操作與實戰演練，不需要寫程式碼。",
+    a: "完全不需要。這門課用 Cursor 讓 AI 幫你寫程式，你只需要說清楚想做什麼。從安裝工具到做出產品，每一步都有示範。",
   },
   {
     q: "學完能做出什麼？",
@@ -76,7 +75,7 @@ export default function Home() {
         <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
           <span className="font-bold text-white tracking-tight">wowscly</span>
           <a
-            href="#waitlist"
+            href="https://wowscly.gumroad.com/l/oyapzv" target="_blank" rel="noopener noreferrer"
             className="text-sm bg-violet-600 hover:bg-violet-500 text-white px-4 py-1.5 rounded-full transition-colors"
           >
             搶先預購
@@ -89,7 +88,7 @@ export default function Home() {
         <div className="max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 bg-violet-950/60 border border-violet-700/40 text-violet-300 text-sm px-4 py-1.5 rounded-full mb-8">
             <span className="w-2 h-2 bg-violet-400 rounded-full animate-pulse" />
-            預購開放中 · 早鳥優惠 NT$4,900
+            限時早鳥 · 前 50 名 NT$490
           </div>
 
           <h1 className="text-4xl md:text-6xl font-black leading-tight mb-6">
@@ -110,16 +109,16 @@ export default function Home() {
           </h1>
 
           <p className="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-            不需要程式底子。用 n8n + Claude API
-            打造自動化工作流程，學完直接交付你的第一個 AI 產品。
+            完全不會寫程式也沒關係。用 Cursor + Claude API
+            讓 AI 幫你寫程式、自動執行，學完直接交付你的第一個 AI 產品。
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
             <a
-              href="#waitlist"
+              href="https://wowscly.gumroad.com/l/oyapzv" target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-violet-600 hover:bg-violet-500 text-white font-bold px-8 py-4 rounded-xl text-lg transition-all"
             >
-              立即加入等待名單 →
+              立即搶購早鳥 NT$490 →
             </a>
             <a
               href="#curriculum"
@@ -130,10 +129,10 @@ export default function Home() {
           </div>
 
           <div className="flex flex-wrap justify-center gap-6 text-sm text-gray-500 mb-8">
+            <span>✓ 零程式基礎可上手</span>
             <span>✓ 5 大模組 · 25+ 節課</span>
             <span>✓ 終身存取</span>
             <span>✓ 專屬社群</span>
-            <span>✓ 定期更新</span>
           </div>
 
           <WaitlistCount />
@@ -215,8 +214,8 @@ export default function Home() {
             {[
               "每天重複做一樣的事，但不知道怎麼自動化",
               "看了很多 AI 教學，但不知道怎麼「串起來」",
-              "想做出自己的 AI 產品，但不會寫程式",
-              "用 ChatGPT 只會聊天，不知道怎麼讓它真正幫你工作",
+              "想做出自己的 AI 產品，但完全不會寫程式",
+              "用 ChatGPT 只會聊天，不知道怎麼讓它真正幫你工作賺錢",
             ].map((pain, i) => (
               <div
                 key={i}
@@ -332,10 +331,10 @@ export default function Home() {
       <section className="py-20 px-6 bg-white/[0.02] border-y border-white/5">
         <div className="max-w-md mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">課程定價</h2>
-          <p className="text-gray-500 mb-10">早鳥預購享折扣</p>
+          <p className="text-gray-500 mb-10">前 50 名限時早鳥，之後漲價</p>
           <div className="p-8 bg-white/[0.03] border border-violet-700/30 rounded-2xl">
             <div className="mb-2">
-              <span className="line-through text-gray-600 text-lg">NT$6,600</span>
+              <span className="line-through text-gray-600 text-lg">NT$4,900</span>
             </div>
             <div className="text-5xl font-black mb-2">
               NT$
@@ -347,10 +346,10 @@ export default function Home() {
                   backgroundClip: "text",
                 }}
               >
-                4,900
+                490
               </span>
             </div>
-            <p className="text-violet-400 text-sm mb-8">早鳥優惠 · 名額有限</p>
+            <p className="text-violet-400 text-sm mb-8">前 50 名早鳥限定 · 額滿漲價</p>
             <ul className="text-left space-y-3 mb-8 text-sm text-gray-400">
               {[
                 "5 大模組，25+ 節課",
@@ -366,12 +365,12 @@ export default function Home() {
               ))}
             </ul>
             <a
-              href="#waitlist"
+              href="https://wowscly.gumroad.com/l/oyapzv" target="_blank" rel="noopener noreferrer"
               className="block w-full bg-violet-600 hover:bg-violet-500 text-white font-bold py-4 rounded-xl transition-colors text-center"
             >
-              加入等待名單，開課通知我
+              立即搶購早鳥價 NT$490 →
             </a>
-            <p className="text-xs text-gray-600 mt-4">上架前先鎖定早鳥價格</p>
+            <p className="text-xs text-gray-600 mt-4">前 50 名限定，額滿自動漲價</p>
           </div>
         </div>
       </section>
@@ -394,20 +393,32 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Waitlist */}
+      {/* Buy CTA */}
       <section
-        id="waitlist"
+        id="buy"
         className="py-24 px-6 border-t border-white/5"
         style={{
           background: "linear-gradient(to bottom, rgba(91,33,182,0.1), transparent)",
         }}
       >
         <div className="max-w-lg mx-auto text-center">
-          <h2 className="text-2xl md:text-3xl font-bold mb-4">加入等待名單</h2>
-          <p className="text-gray-400 mb-10">
-            留下 email，開課第一時間通知你，並鎖定早鳥價格
+          <div className="inline-flex items-center gap-2 bg-violet-950/60 border border-violet-700/40 text-violet-300 text-sm px-4 py-1.5 rounded-full mb-6">
+            <span className="w-2 h-2 bg-violet-400 rounded-full animate-pulse" />
+            前 50 名限定早鳥價
+          </div>
+          <h2 className="text-2xl md:text-3xl font-bold mb-4">立即加入，今天開始學</h2>
+          <p className="text-gray-400 mb-8">
+            早鳥價 NT$490，額滿自動漲回 NT$4,900
           </p>
-          <WaitlistForm />
+          <a
+            href="https://wowscly.gumroad.com/l/oyapzv"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 w-full bg-violet-600 hover:bg-violet-500 text-white font-bold px-8 py-5 rounded-xl text-xl transition-all mb-4"
+          >
+            立即搶購早鳥價 NT$490 →
+          </a>
+          <p className="text-xs text-gray-600">透過 Gumroad 付款 · 安全加密 · 即買即用</p>
         </div>
       </section>
 
